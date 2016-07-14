@@ -48,9 +48,11 @@ for (var k = 0; k < Materials.length; ++k)
 
 ### <a name="material_setcolor">Как назначить цвет материалу панели?<a>
 ```javascript
-var Materials = Action.DS.MtList.Values.ToArray(); 
-for (var k = 0; k < Materials.length; ++k) 
-  if (Model.IsMaterialUse(Materials[k])) { 
-    system.log(Materials[k].MaterialName); 
-  }  
+function MakeColor(red, green, blue) {
+  return red + green * 256 + blue * 65536;
+}
+
+var Material = AddPanel(200, 100).Material;
+Material.ColorUse = true;
+Material.Color = MakeColor(0, 0, 255);
 ```
