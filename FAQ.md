@@ -5,6 +5,7 @@
 
 # Работа с материалами в модели
 * [Как получить список материалов в модели?](#model_materials)
+* [Как назначить цвет материалу панели?](#material_setcolor)
 
 ---
 # Работа с моделью
@@ -37,6 +38,15 @@ with (Action.Control.Owner.Article) {
 ---
 # Работа с материалами в модели
 ### <a name="model_materials">Как получить список материалов в модели?<a>
+```javascript
+var Materials = Action.DS.MtList.Values.ToArray(); 
+for (var k = 0; k < Materials.length; ++k) 
+  if (Model.IsMaterialUse(Materials[k])) { 
+    system.log(Materials[k].MaterialName); 
+  }  
+```
+
+### <a name="material_setcolor">Как назначить цвет материалу панели?<a>
 ```javascript
 var Materials = Action.DS.MtList.Values.ToArray(); 
 for (var k = 0; k < Materials.length; ++k) 
