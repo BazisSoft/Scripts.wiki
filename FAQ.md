@@ -1,12 +1,46 @@
 # Работа с моделью
+* [Как отобразить структуру модели?](#model_structure)
+* [Как добраться до параметров изделия: Заказа, Наименования, Артикула?](#article_info)
 
 
 # Работа с материалами в модели
-* [Как получить список материалов в модели?](#Как получить список материалов в модели?)
+* [Как получить список материалов в модели?](#model_materials)
 
+---
 # Работа с моделью
-# Работа с моделью
-# Работа с моделью
-# Работа с моделью
+### <a name="model_structure">Как отобразить структуру модели?<a>
+```javascript
+function AddItems(List, Property) {
+  for (var k = 0; k < List.Count; ++k) {
+    Obj = List.Objects[k];
+    var ObjProp = Property.NewGroup(Obj.Name);
+    ObjProp.TagObject = Obj;
+    ObjProp.OnActivate = function(Prop) { Model.Selected = Prop.TagObject; }
+    if (Obj.List) {
+        AddItems(Obj, ObjProp);
+    }
+  }
+}
+AddItems(Model, Action.Properties);
+Action.Continue();  
+```
 
-# Как получить список материалов в модели?
+### <a name="article_info">Как добраться до параметров изделия: Заказа, Наименования, Артикула?<a>
+```javascript
+with (Action.Control.Owner.Article) { 
+  system.log('Заказ: '        + OrderName); 
+  system.log('Наименование: ' + Name); 
+  system.log('Артикул: '      + Code); 
+};  
+```
+
+---
+# Работа с материалами в модели
+### <a name="model_materials">Как получить список материалов в модели?<a>
+```javascript
+var Materials = Action.DS.MtList.Values.ToArray(); 
+for (var k = 0; k < Materials.length; ++k) 
+  if (Model.IsMaterialUse(Materials[k])) { 
+    system.log(Materials[k].MaterialName); 
+  }  
+```
