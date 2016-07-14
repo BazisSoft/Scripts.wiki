@@ -3,6 +3,8 @@
 * [Как добраться до параметров изделия: Заказа, Наименования, Артикула?](#article_info)
 * [Как назначить панели или блоку пользовательское свойство?](#set_user_property)
 
+# Работа с панелями
+* [Как назначит ориентацию текстуры панели?](#panel_texture)
 
 # Работа с материалами в модели
 * [Как получить список материалов в модели?](#model_materials)
@@ -40,6 +42,14 @@ with (Action.Control.Owner.Article) {
 ```javascript
 var Panel = AddPanel(200, 100);
 Panel.UserProperty['Вес'] = 2300;
+```
+
+# Работа с панелями
+### <a name="panel_texture">Как назначит ориентацию текстуры панели?<a>
+```javascript
+var Panel = AddPanel(200, 100);
+Panel.TextureOrientation = TextureOrientation.Vertical
+или Panel.TextureOrientation = TextureOrientation.Horizontal
 ```
 
 ---
